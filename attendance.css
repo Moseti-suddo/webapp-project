@@ -1,0 +1,173 @@
+/* General page style */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f7f9fc;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  background-color: #00cc55;
+  color: rgb(229, 199, 199);
+  padding: 20px 0;
+  box-shadow: 0 4px 8px rgba(224, 77, 77, 0.1);
+}
+
+.header h1 {
+  margin-bottom: 5px;
+}
+
+/* Attendance sheet box */
+.sheet {
+  width: 90%;
+  max-width: 900px;
+  margin: 30px auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.sheet h1 {
+  text-align: center;
+  color: #000acc;
+  margin-bottom: 10px;
+}
+
+/* Dropdown and date input */
+.select {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.select label {
+  font-weight: 500;
+}
+
+.select select,
+.select input[type="date"] {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+}
+
+.select select:focus,
+.select input[type="date"]:focus {
+  border-color: #9dadb9;
+  box-shadow: 0 0 4px rgba(0, 119, 204, 0.3);
+}
+
+/* Buttons */
+button,
+input[type="submit"],
+a button {
+  background-color: #59a1b6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.3s ease;
+}
+
+button:hover,
+input[type="submit"]:hover,
+a button:hover {
+  background-color: #52a9e7;
+}
+
+.buttons {
+  text-align: center;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #4d616e;
+  color: #fff;
+  font-weight: 500;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tr:hover {
+  background-color: #eef6ff;
+}
+
+/* Radio buttons */
+td label {
+  margin: 0 5px;
+  font-weight: 500;
+}
+
+input[type="radio"] {
+  transform: scale(1.2);
+  margin-right: 4px;
+}
+
+/* Summary section */
+h4 {
+  margin-top: 25px;
+  color: #0077cc;
+}
+
+p {
+  margin: 4px 0;
+  font-weight: 500;
+}
+
+/* Submit button */
+input[type="submit"] {
+  display: block;
+  margin: 25px auto;
+  width: 200px;
+  background-color: #a0c924;
+  font-weight: 600;
+}
+
+input[type="submit"]:hover {
+  background-color: #2ad54f;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .sheet {
+    padding: 20px;
+  }
+
+  table {
+    font-size: 0.9em;
+  }
+
+  .select {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  input[type="submit"] {
+    width: 100%;
+  }
+}

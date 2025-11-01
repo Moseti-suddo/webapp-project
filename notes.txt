@@ -1,0 +1,173 @@
+GET & POST - Used to collect data from a html for, data is then sent to the file in the action
+             attribute of <form> ... <form action = "some_file.php" method = "get">
+
+
+
+- GET : 
+    With get theres no security... any data fetched is displayed on the url 
+    Has a character limit
+    GET requests can be cached
+    Better for a search pge 
+ how to GET
+    echo "$_GET["username"] <br>";
+
+
+- POST :
+   More secure
+   No data limit
+   POST cannot be cached
+   Better for submitting credentials ie username and password
+
+   echo "$_POST["username"] <br>";  .... this format adds a newline after displaying
+
+   isset() = true if variable is declared and not null
+   empty() = returns true if a variable is not declared, false ,null
+   $username = "Moseti";
+
+____________________________________________________________________________________________________________________________________________________________________________
+
+// COOKIES
+   
+    cookie - Information about a user stored in a users web browser
+
+    You must call setcookie() befor any html is output
+
+    To CREATE a cookie in php... 
+             // name(the cookie name), value, expiry time(seconds) "/" - path
+
+             setcookie("fav_food", "pizza", time() + 3600, "/" );
+
+             // expires in 1hr, accessible across the whole site
+
+
+
+
+    READING a cookie in php...
+         
+         if(isset($_COOKIE["user"])){
+            echo "Welcome" . $_COOKIE["user"]
+         }
+
+         else{
+            echo "No cookie set yet!"
+         }
+
+
+    //Full example...
+          
+          <?php
+               // set cookie for 30 days
+               setcookie("theme", "dark", time() + (86400 * 30), "/");
+
+               // check cookie
+               if(isset($_COOKIE["theme"])) {
+                  echo "Theme: " . $_COOKIE["theme"];
+               } else {
+                  echo "No theme set";
+               }
+         ?>
+ 
+ _____________________________________________________________________________________________________________________________________________________________________________________
+
+// 
+
+    - A session is a super global variable(SGB) used to store info on a user to be used across multiple pages
+         A user is the given a session id once a session is created
+         ie ... used for login credentials
+
+    - Sessions store data on the server  and only send a tiny ID cookie to the client
+    - Its more secure and can store much more
+
+    How sessions work...
+            1. You start a session with session_start() function
+            2. PHP either: 
+                   - Generates a new session id(if no session exists yet)
+                   - Or retrieves the existing session ID from the cookie sent by the browser
+            3. That session ID maps to a file(or storage) on the server where php stores your session variables
+            4. You use $_SESSION superglobal like an array to store/retrieve data
+
+   
+    Session example...
+
+         <?php
+               // Start or resume the session
+               session_start();
+
+               // Set session variables
+               $_SESSION["username"] = "Vee";
+               $_SESSION["role"] = "student";
+
+               echo "Session variables are set.";
+         ?>
+
+       Then in another page... 
+          <?php
+               session_start();
+               echo "Hello " . $_SESSION["username"]; // "Hello Vee"
+         ?>
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+$_SERVER
+
+    - It contains headers, paths and script locations
+    - REQUEST METHOD BY DEFAULT IS GET
+
+    - Handling POST requests:
+
+            if($_SERVER["REQUEST METHOD" == "POST"]){
+               echo "HELLO";
+            }
+
+______________________________________________________________________________________________________________________________________________________________________________________
+
+HASHING
+
+   $password = 123beans;
+
+   $hash = password_hash($password, PASSWORD_DEFAULT)
+                             PASSWORD_DEFAULT is a constant that specifies the hashing algorithm
+                             $hash is what youll be storing within your database
+
+
+
+    - Password verification...
+          you use the password_verify() function
+          it will compare a plain text password against a hash... it returns true if they match and false if not
+                 
+                 if(password_verify($password, $hash)){
+                         echo "Logged in successfully";
+                 }
+                 else{
+                         echo "Log in failed, incorrect password";
+                 }
+
+________________________________________________________________________________________________________________________________________________________________________________________________
+
+PHP connect to MySQL
+
+   - Theres two popular ways to connect to mysql
+             1. MySQLi Extensio
+             2. PDO (PHP Data Objects)
+
+__________________________________________________________________________________________________________________________________________________________________________________________________________
+
+ISSET
+
+In PHP, isset() checks if a variable exists and is not null 
+
+isset($variable).... returns True if $variable exists and its value id not null
+                             False if it does not exist or is null
+
+- When you submit a form, PHP recives the data via $_POST or $_GET.
+- You can use isset() to chech whether the form button or input has been submitted
+
+ie...         if(isset($_POST["add_student"])){
+        echo"Student added succesfully"
+        }
+              else{
+               echo"error: " . conn -> error
+              }
+
+    
+

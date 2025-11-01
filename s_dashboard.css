@@ -1,0 +1,129 @@
+/* Basic layout */
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f7f9fc;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  padding: 30px;
+}
+
+/* Header */
+header {
+  text-align: center;
+  border-bottom: 2px solid #e6e9ef;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  color: #0077cc;
+  margin-bottom: 8px;
+}
+
+.welcome {
+  color: #666;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #0077cc;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+tr:hover {
+  background: #f1f7ff;
+}
+
+.no-data {
+  text-align: center;
+  color: #777;
+  font-style: italic;
+}
+
+/* Status styling */
+.status {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.9em;
+  color: #fff;
+}
+
+.status.active { background: #28a745; }
+.status.inactive { background: #dc3545; }
+.status.pending { background: #ffc107; color: #333; }
+
+/* Action links */
+.actions a {
+  margin-right: 8px;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.9em;
+}
+
+.actions a.view { background: #17a2b8; }
+.actions a.edit { background: #007bff; }
+.actions a.delete { background: #dc3545; }
+
+.actions a:hover {
+  opacity: 0.85;
+}
+
+/* Buttons at the bottom */
+.button-container {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.btn {
+  display: inline-block;
+  margin: 0 10px;
+  padding: 10px 18px;
+  text-decoration: none;
+  color: #fff;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.btn.add { background: #28a745; }
+.btn.logout { background: #6c757d; }
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* Responsive table */
+@media (max-width: 700px) {
+  table {
+    font-size: 0.9em;
+  }
+  th, td {
+    padding: 8px;
+  }
+}
+
+
